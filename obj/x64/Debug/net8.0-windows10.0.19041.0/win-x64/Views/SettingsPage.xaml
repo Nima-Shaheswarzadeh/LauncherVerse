@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="LauncherVerse.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                >
+
+    <Page.Resources>
+        <Style x:Key="SettingsCardStyle" TargetType="Border">
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style x:Key="SettingsIconStyle" TargetType="Border">
+            <Setter Property="Width" Value="42" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="{ThemeResource AccentFillColorSecondaryBrush}" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="Transparent">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel x:ConnectionId='2' x:Name="SettingsContent" MaxWidth="980" Padding="28,22,28,54" Spacing="18">
+                <StackPanel Spacing="5">
+                    <TextBlock FontSize="34" FontWeight="SemiBold" Text="تنظیمات" />
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Text="LauncherVerse را مطابق سلیقه، زبان و ابزارهای خودت تنظیم کن." />
+                </StackPanel>
+
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Spacing="18">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Style="{StaticResource SettingsIconStyle}"><FontIcon Glyph="&#xE771;" FontSize="20" /></Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="19" FontWeight="SemiBold" Text="ظاهر و حرکت" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="افکت پس‌زمینه و انیمیشن‌های رابط" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Grid ColumnSpacing="18" RowSpacing="14">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <ComboBox x:ConnectionId='13' x:Name="BackgroundEffectComboBox" Header="افکت پس‌زمینه"                                                    >
+                                <ComboBoxItem Content="Mica" Tag="Mica"/><ComboBoxItem Content="Acrylic" Tag="Acrylic"/><ComboBoxItem Content="بدون افکت" Tag="None"/>
+                            </ComboBox>
+                            <ComboBox x:ConnectionId='14' x:Name="LibraryViewModeComboBox" Grid.Column="1" Header="نمای کتابخانه"                                                    >
+                                <ComboBoxItem Content="کارت پوستری" Tag="پوستری"/><ComboBoxItem Content="گرید فشرده" Tag="گرید"/><ComboBoxItem Content="فهرست افقی" Tag="فهرست"/>
+                            </ComboBox>
+                            <ToggleSwitch x:ConnectionId='15' x:Name="AnimationsToggle" Grid.Row="1" Header="انیمیشن‌های نرم"                                />
+                            <ToggleSwitch x:ConnectionId='16' x:Name="SoundToggle" Grid.Row="1" Grid.Column="1" Header="صدای تعامل کنترل‌ها"                                />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Spacing="18">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Style="{StaticResource SettingsIconStyle}" Background="#553F8CFF"><FontIcon Glyph="&#xE8C1;" FontSize="20"/></Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="19" FontWeight="SemiBold" Text="زبان و چیدمان" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="جهت متن‌ها، منوها و زبان ناوبری" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Grid ColumnSpacing="18">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <ComboBox x:ConnectionId='11' x:Name="LanguageComboBox" Header="زبان"                                                    >
+                                <ComboBoxItem Content="فارسی" Tag="فارسی"/><ComboBoxItem Content="English" Tag="English"/>
+                            </ComboBox>
+                            <ToggleSwitch x:ConnectionId='12' x:Name="RtlToggle" Grid.Column="1" Header="چیدمان راست‌چین"                                />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Spacing="16">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Style="{StaticResource SettingsIconStyle}" Background="#5548D597"><FontIcon Glyph="&#xE90F;" FontSize="20"/></Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="19" FontWeight="SemiBold" Text="ابزارهای Android Space" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="مسیر برنامه‌ای که هر میان‌بر باید اجرا کند را انتخاب کن." />
+                            </StackPanel>
+                        </StackPanel>
+                        <Grid ColumnSpacing="10" RowSpacing="10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="ADB"/><TextBox x:ConnectionId='3' x:Name="AdbPathTextBox" Grid.Column="1" IsReadOnly="True" PlaceholderText="انتخاب نشده"/><Button x:ConnectionId='4' Grid.Column="2" Content="انتخاب" Tag="AdbPath"                         />
+                            <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="WSA"/><TextBox x:ConnectionId='5' x:Name="WsaPathTextBox" Grid.Row="1" Grid.Column="1" IsReadOnly="True" PlaceholderText="انتخاب نشده"/><Button x:ConnectionId='6' Grid.Row="1" Grid.Column="2" Content="انتخاب" Tag="WsaPath"                         />
+                            <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="نصب APK"/><TextBox x:ConnectionId='7' x:Name="ApkInstallerPathTextBox" Grid.Row="2" Grid.Column="1" IsReadOnly="True" PlaceholderText="انتخاب نشده"/><Button x:ConnectionId='8' Grid.Row="2" Grid.Column="2" Content="انتخاب" Tag="ApkInstallerPath"                         />
+                            <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="مدیریت فایل‌ها"/><TextBox x:ConnectionId='9' x:Name="FileManagerPathTextBox" Grid.Row="3" Grid.Column="1" IsReadOnly="True" PlaceholderText="انتخاب نشده"/><Button x:ConnectionId='10' Grid.Row="3" Grid.Column="2" Content="انتخاب" Tag="FileManagerPath"                         />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <InfoBar IsOpen="True"
+                         IsClosable="False"
+                         Severity="Warning"
+                         Title="نسخهٔ بتا"
+                         Message="این برنامه در حال توسعه و ساخت است و نمای فعلی مربوط به نسخهٔ بتا است." />
+
+                <Border Padding="18"
+                        Background="#2634D399"
+                        BorderBrush="#FF34D399"
+                        BorderThickness="1"
+                        CornerRadius="14">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="44" Height="44"
+                                VerticalAlignment="Center"
+                                Background="#4034D399"
+                                CornerRadius="12">
+                            <FontIcon HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      FontSize="22"
+                                      Foreground="#FF52D995"
+                                      Glyph="&#xE77B;" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                            <TextBlock FontSize="17"
+                                       FontWeight="SemiBold"
+                                       Text="ساخته شده توسط نیما شهسوارزاده" />
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="پروژه‌ها و اطلاعات بیشتر را در GitHub و وب‌سایت سازنده ببینید." />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                            <HyperlinkButton NavigateUri="https://github.com/Nima-Shaheswarzadeh"
+                                             Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                             Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                             CornerRadius="8"
+                                             ToolTipService.ToolTip="مشاهدهٔ صفحهٔ GitHub">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <FontIcon FontSize="14" Glyph="&#xE8A7;" />
+                                    <TextBlock Text="دیدن GitHub" />
+                                </StackPanel>
+                            </HyperlinkButton>
+                            <HyperlinkButton NavigateUri="https://nima-shaheswarzadeh.github.io/"
+                                             Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                             CornerRadius="8"
+                                             ToolTipService.ToolTip="مشاهدهٔ وب‌سایت سازنده">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <FontIcon FontSize="14" Glyph="&#xE774;" />
+                                    <TextBlock Text="دیدن وب‌سایت" />
+                                </StackPanel>
+                            </HyperlinkButton>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
+

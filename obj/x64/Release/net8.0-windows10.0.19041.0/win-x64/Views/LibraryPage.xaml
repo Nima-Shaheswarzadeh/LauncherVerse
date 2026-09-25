@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="LauncherVerse.Views.LibraryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:LauncherVerse.Converters"
+    xmlns:models="using:LauncherVerse.Models"
+                               
+                                   >
+
+    <Page.Resources>
+        <converters:PaletteVariantConverter x:Key="PaletteConverter" />
+        <converters:StringToVisibilityConverter x:Key="IconVisibilityConverter" />
+        <converters:AccentColorToGradientBrushConverter x:Key="AccentGradientConverter" />
+
+        <Style x:Key="CategoryChipStyle" TargetType="ToggleButton">
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Padding" Value="16,6" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="CornerRadius" Value="17" />
+            <Setter Property="Background" Value="{ThemeResource ControlFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style x:Key="LibraryGridItemStyle" TargetType="GridViewItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,14,14" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+
+        <DataTemplate x:Key="LibraryCardTemplate"                            >
+            <Grid x:ConnectionId='21'
+                Width="210"
+                Height="308"
+                                                    
+                                                  >
+                <Border
+                    x:Name="GlowBorder"
+                    BorderThickness="2"
+                    CornerRadius="16"
+                    IsHitTestVisible="False"
+                    Opacity="0">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <LinearGradientBrush.RelativeTransform>
+                                <RotateTransform CenterX="0.5" CenterY="0.5" Angle="0" />
+                            </LinearGradientBrush.RelativeTransform>
+                            <GradientStop Color="Transparent" Offset="0" />
+                            <GradientStop Color="White" Offset="0.5" />
+                            <GradientStop Color="Transparent" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+                </Border>
+
+                <Border
+                Width="206"
+                Height="304"
+                Margin="2"
+                Background="Transparent"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="14">
+                <Border.ContextFlyout>
+                    <MenuFlyout>
+                        <MenuFlyoutItem x:ConnectionId='23'
+                                                           
+                            Icon="Pin"
+                            Tag="{Binding}"
+                            Text="تغییر وضعیت سنجاق" />
+                    </MenuFlyout>
+                </Border.ContextFlyout>
+
+                <Grid>
+                    <Border
+                        Background="{Binding AccentColorHex, Converter={StaticResource AccentGradientConverter}}"
+                        CornerRadius="14"
+                        Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}}" />
+                    <Border
+                        Background="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}}"
+                        CornerRadius="14"
+                        Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}, ConverterParameter=Inverse}" />
+
+                    <Canvas
+                        IsHitTestVisible="False"
+                        Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}, ConverterParameter=Inverse}">
+                        <Ellipse
+                            Width="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=CircleSize}"
+                            Height="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=CircleSize}"
+                            Canvas.Left="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=CircleLeft}"
+                            Canvas.Top="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=CircleTop}"
+                            Fill="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=Accent}"
+                            Opacity="0.5" />
+                        <Rectangle
+                            Width="290"
+                            Height="58"
+                            Canvas.Left="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=StripeLeft}"
+                            Canvas.Top="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=StripeTop}"
+                            Fill="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=Secondary}"
+                            Opacity="0.48"
+                            RenderTransformOrigin="0.5,0.5">
+                            <Rectangle.RenderTransform>
+                                <RotateTransform Angle="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=StripeRotation}" />
+                            </Rectangle.RenderTransform>
+                        </Rectangle>
+                        <Ellipse
+                            Width="150"
+                            Height="150"
+                            Canvas.Left="118"
+                            Canvas.Top="138"
+                            Fill="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=Secondary}"
+                            Opacity="0.28" />
+                        <Path
+                            Data="M -15,220 C 45,145 118,285 230,176"
+                            Opacity="0.58"
+                            Stroke="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}, ConverterParameter=Accent}"
+                            StrokeThickness="9" />
+                    </Canvas>
+
+                    <Image
+                        Width="112"
+                        Height="112"
+                        Margin="0,0,0,70"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Source="{Binding IconPngBase64, Converter={StaticResource Base64ImageConverter}}"
+                        Stretch="Uniform"
+                        Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}}" />
+
+                    <FontIcon x:ConnectionId='24'
+                        Margin="0,0,0,70"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="54"
+                        Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                                  
+                        Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}, ConverterParameter=Inverse}" />
+
+                    <Border
+                        Margin="12"
+                        Padding="10,4"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        CornerRadius="10">
+                        <TextBlock x:ConnectionId='32'
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                                                         />
+                    </Border>
+
+                    <Border x:ConnectionId='25'
+                        x:Name="DetailsLayer"
+                        Height="116"
+                        Padding="13,10"
+                        VerticalAlignment="Bottom"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="0,1,0,0"
+                                                    
+                        Opacity="0.78">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock x:ConnectionId='26'
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                                    
+                                TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:ConnectionId='27'
+                                Grid.Row="1"
+                                Margin="0,3,0,0"
+                                FontSize="11"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            />
+                            <StackPanel
+                                Grid.Row="2"
+                                Margin="0,7,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                Orientation="Horizontal"
+                                Spacing="6">
+                                <Button x:ConnectionId='28'
+                                    Width="32"
+                                    Height="32"
+                                    Padding="0"
+                                                              
+                                    CornerRadius="16"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    ToolTipService.ToolTip="اجرا">
+                                    <SymbolIcon Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                                Symbol="Play" />
+                                </Button>
+                                <Button x:ConnectionId='29' Style="{StaticResource CircularActionButtonStyle}"
+                                                                                 
+                                        ToolTipService.ToolTip="اجرا به‌عنوان مدیر سیستم">
+                                    <FontIcon FontSize="14" Glyph="&#xE83D;" />
+                                </Button>
+                                <Button x:ConnectionId='30'
+                                    Style="{StaticResource CircularActionButtonStyle}"
+                                                                                                                                      
+                                                                 
+                                    ToolTipService.ToolTip="تغییر وضعیت سنجاق">
+                                    <SymbolIcon Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                                Symbol="Pin" />
+                                </Button>
+                                <Button x:ConnectionId='31'
+                                    Style="{StaticResource CircularActionButtonStyle}"
+                                                              
+                                    ToolTipService.ToolTip="حذف از کتابخانه">
+                                    <SymbolIcon Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                                Symbol="Delete" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="CompactLibraryCardTemplate"                            >
+            <Border x:ConnectionId='12' Width="284" Height="112" Padding="12" CornerRadius="14"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/><ColumnDefinition Width="126"/></Grid.ColumnDefinitions>
+                    <Grid Width="68" Height="68">
+                        <Border Background="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}}" CornerRadius="14"/>
+                        <Image Width="52" Height="52" Stretch="Uniform"
+                               Source="{Binding IconPngBase64, Converter={StaticResource Base64ImageConverter}}"
+                               Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}}"/>
+                        <FontIcon x:ConnectionId='19' FontSize="27"                           
+                                  Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}, ConverterParameter=Inverse}"/>
+                    </Grid>
+                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock x:ConnectionId='17' FontWeight="SemiBold"                     
+                                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:ConnectionId='18' Grid.Row="1" Margin="0,3,0,0" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}"                             />
+                    </Grid>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="0"
+                                HorizontalAlignment="Left" VerticalAlignment="Center" FlowDirection="LeftToRight">
+                        <Button x:ConnectionId='13' Width="30" Height="30" Padding="0" CornerRadius="7,0,0,7" Background="{ThemeResource ControlFillColorSecondaryBrush}"                           ><SymbolIcon Symbol="Delete"/></Button>
+                        <Button x:ConnectionId='14' Width="30" Height="30" Padding="0" CornerRadius="0"                                                                                                                                 ><SymbolIcon Symbol="Pin"/></Button>
+                        <Button x:ConnectionId='15' Width="30" Height="30" Padding="0" CornerRadius="0,7,7,0" Style="{StaticResource AccentButtonStyle}"                           ><SymbolIcon Symbol="Play"/></Button>
+                        <Button x:ConnectionId='16' Width="30" Height="30" Padding="0" CornerRadius="7" Margin="6,0,0,0" Background="{ThemeResource ControlFillColorSecondaryBrush}"                                           ToolTipService.ToolTip="اجرا به‌عنوان مدیر سیستم"><FontIcon FontSize="13" Glyph="&#xE83D;"/></Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="RowLibraryCardTemplate"                            >
+            <Border x:ConnectionId='3' Width="560" Height="72" Padding="10" CornerRadius="12"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="52"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Grid Width="48" Height="48">
+                        <Border Background="{Binding PaletteVariant, Converter={StaticResource PaletteConverter}}" CornerRadius="10"/>
+                        <Image Width="38" Height="38" Stretch="Uniform" Source="{Binding IconPngBase64, Converter={StaticResource Base64ImageConverter}}"
+                               Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}}"/>
+                        <FontIcon x:ConnectionId='10' FontSize="22"                            Visibility="{Binding IconPngBase64, Converter={StaticResource IconVisibilityConverter}, ConverterParameter=Inverse}"/>
+                    </Grid>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock x:ConnectionId='8' FontWeight="SemiBold"                     />
+                        <TextBlock x:ConnectionId='9' FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}"                             />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="6">
+                        <Button x:ConnectionId='4' Style="{StaticResource CircularActionButtonStyle}"                           ><SymbolIcon Symbol="Delete"/></Button>
+                        <Button x:ConnectionId='5' Style="{StaticResource CircularActionButtonStyle}"                                                                                                                                 ><SymbolIcon Symbol="Pin"/></Button>
+                        <Button x:ConnectionId='6' Style="{StaticResource CircularActionButtonStyle}"                                           ToolTipService.ToolTip="اجرا به‌عنوان مدیر سیستم"><FontIcon FontSize="13" Glyph="&#xE83D;"/></Button>
+                        <Button x:ConnectionId='7' Width="32" Height="32" Padding="0" CornerRadius="16" Style="{StaticResource AccentButtonStyle}"                           ><SymbolIcon Symbol="Play"/></Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid Padding="24,20,24,32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock
+                    FontSize="30"
+                    FontWeight="SemiBold"
+                    Text="کتابخانه" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="برنامه‌ها و بازی‌های خود را مدیریت و اجرا کنید." />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer
+            Grid.Row="1"
+            Margin="0,22,0,18"
+            HorizontalScrollBarVisibility="Hidden"
+            HorizontalScrollMode="Auto"
+            VerticalScrollMode="Disabled">
+            <StackPanel x:ConnectionId='34' x:Name="CategoryFilters" Orientation="Horizontal">
+                <ToggleButton x:ConnectionId='35'
+                                              
+                    Content="همه"
+                    IsChecked="True"
+                    Style="{StaticResource CategoryChipStyle}"
+                    Tag="همه" />
+                <ToggleButton x:ConnectionId='36'
+                                              
+                    Content="بازی‌ها"
+                    Style="{StaticResource CategoryChipStyle}"
+                    Tag="بازی‌ها" />
+                <ToggleButton x:ConnectionId='37'
+                                              
+                    Content="برنامه‌ها"
+                    Style="{StaticResource CategoryChipStyle}"
+                    Tag="برنامه‌ها" />
+                <ToggleButton x:ConnectionId='38'
+                                              
+                    Content="سرگرمی"
+                    Style="{StaticResource CategoryChipStyle}"
+                    Tag="سرگرمی" />
+                <ToggleButton x:ConnectionId='39'
+                                              
+                    Content="بازی‌های سنجاق‌شده"
+                    Style="{StaticResource CategoryChipStyle}"
+                    Tag="سنجاق‌شده" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <GridView x:ConnectionId='33' x:Name="LibraryGrid"
+            Grid.Row="2"
+                                       
+            IsItemClickEnabled="False"
+            ItemContainerStyle="{StaticResource LibraryGridItemStyle}"
+            ItemTemplate="{StaticResource LibraryCardTemplate}"
+                                                
+            SelectionMode="None"
+            ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+        </GridView>
+    </Grid>
+</Page>
+

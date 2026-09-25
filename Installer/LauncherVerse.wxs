@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="LauncherVerse"
+           Manufacturer="Nima Shaheswarzadeh"
+           Version="1.1.1"
+           UpgradeCode="5A4BB577-750A-4C0C-9614-7B2BE7EB9D79"
+           Language="1033"
+           InstallerVersion="500"
+           Scope="perMachine"
+           Compressed="yes">
+    <SummaryInformation Description="LauncherVerse setup for Windows 10 and Windows 11"
+                        Manufacturer="Nima Shaheswarzadeh" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of LauncherVerse is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="LauncherVerseIcon" SourceFile="$(var.ProjectDir)Assets\LauncherVerse.ico" />
+    <Property Id="ARPPRODUCTICON" Value="LauncherVerseIcon" />
+
+    <Feature Id="MainFeature" Title="LauncherVerse" Level="1">
+      <ComponentGroupRef Id="ApplicationFiles" />
+      <ComponentRef Id="ApplicationShortcuts" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="LauncherVerse" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="LauncherVerse" />
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**">
+        <Exclude Files="$(var.PublishDir)\LauncherVerse.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <Component Id="ApplicationShortcuts" Directory="INSTALLFOLDER" Guid="*">
+      <File Id="LauncherVerseExecutable"
+            Source="$(var.PublishDir)\LauncherVerse.exe"
+            KeyPath="yes">
+        <Shortcut Id="DesktopShortcut"
+                  Directory="DesktopFolder"
+                  Name="LauncherVerse"
+                  Description="LauncherVerse"
+                  Advertise="yes"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <Shortcut Id="StartMenuShortcut"
+                  Directory="ApplicationProgramsFolder"
+                  Name="LauncherVerse"
+                  Description="LauncherVerse"
+                  Advertise="yes"
+                  WorkingDirectory="INSTALLFOLDER" />
+      </File>
+      <RemoveFolder Id="RemoveApplicationProgramsFolder"
+                    Directory="ApplicationProgramsFolder"
+                    On="uninstall" />
+    </Component>
+  </Fragment>
+</Wix>

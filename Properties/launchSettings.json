@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "LauncherVerse (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "LauncherVerse (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

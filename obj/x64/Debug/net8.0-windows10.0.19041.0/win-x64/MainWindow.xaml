@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="LauncherVerse.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="LauncherVerse">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:ConnectionId='2' x:Name="RootLayout" Background="Transparent" RequestedTheme="Dark">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:ConnectionId='3'
+            x:Name="AppTitleBar"
+            Grid.Row="0"
+            Background="Transparent"
+            FlowDirection="LeftToRight">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock
+                Margin="16,0"
+                VerticalAlignment="Center"
+                FlowDirection="LeftToRight"
+                FontSize="12"
+                Text="LauncherVerse" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Button x:ConnectionId='24' x:Name="GlobalAddButton"
+                        Width="28" Height="28" Padding="0" CornerRadius="7"
+                                                     
+                        ToolTipService.ToolTip="افزودن برنامه یا بازی">
+                    <FontIcon x:ConnectionId='25' x:Name="GlobalAddGlyph" Glyph="&#xE710;" FontSize="14" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <NavigationView x:ConnectionId='4'
+            x:Name="RootNavigationView"
+            Grid.Row="1"
+            CompactPaneLength="48"
+            IsBackButtonVisible="Collapsed"
+            IsPaneOpen="True"
+            IsPaneToggleButtonVisible="True"
+            IsSettingsVisible="False"
+            OpenPaneLength="220"
+            PaneDisplayMode="Left"
+                                                                  >
+            <NavigationView.Resources>
+                <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+            </NavigationView.Resources>
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:ConnectionId='14'
+                    x:Name="HomeNavigationItem"
+                    Content="خانه"
+                    Tag="Home">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Home" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem x:ConnectionId='15' x:Name="LibraryNavigationItem" Content="کتابخانه" Tag="Library">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Library" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem x:ConnectionId='16' x:Name="AndroidNavigationItem" Content="فضای اندروید" Tag="AndroidSpace">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="World" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem x:ConnectionId='17' x:Name="SettingsNavigationItem" Content="تنظیمات" Tag="Settings">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Setting" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <NavigationView.PaneFooter>
+                <Border x:ConnectionId='18' x:Name="SystemControlsPane"
+                        Width="196"
+                        Margin="0,10,0,8"
+                        Padding="12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12">
+                    <StackPanel Spacing="12">
+                        <TextBlock FontSize="12" FontWeight="SemiBold" Text="کنترل‌های سیستم" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE767;" FontSize="16" VerticalAlignment="Center"/>
+                            <Slider x:ConnectionId='22' x:Name="SystemVolumeSlider" Grid.Column="1" Minimum="0" Maximum="100"
+                                    VerticalAlignment="Center"                                               
+                                    ToolTipService.ToolTip="صدای سیستم"/>
+                        </Grid>
+                        <Grid ColumnSpacing="0" FlowDirection="LeftToRight">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Button x:ConnectionId='19' Height="48" MinWidth="0" Margin="0" Padding="0" HorizontalAlignment="Stretch"
+                                    CornerRadius="8,0,0,8"                                  ToolTipService.ToolTip="مزاحم نشوید">
+                                <FontIcon Glyph="&#xE7ED;" FontSize="18"/>
+                            </Button>
+                            <ToggleButton x:ConnectionId='20' x:Name="BluetoothToggle" Grid.Column="1" Height="48" MinWidth="0" Margin="0" Padding="0"
+                                          HorizontalAlignment="Stretch" CornerRadius="0"                               ToolTipService.ToolTip="بلوتوث">
+                                <FontIcon Glyph="&#xE702;" FontSize="18"/>
+                            </ToggleButton>
+                            <ToggleButton x:ConnectionId='21' x:Name="WifiToggle" Grid.Column="2" Height="48" MinWidth="0" Margin="0" Padding="0"
+                                          HorizontalAlignment="Stretch" CornerRadius="0,8,8,0"                          ToolTipService.ToolTip="وای‌فای">
+                                <FontIcon Glyph="&#xE701;" FontSize="18"/>
+                            </ToggleButton>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </NavigationView.PaneFooter>
+
+            <Frame x:ConnectionId='23' x:Name="ContentFrame" />
+        </NavigationView>
+
+        <ContentDialog x:ConnectionId='5' x:Name="GlobalAddDialog"
+                       Grid.Row="1"
+                       Title="افزودن برنامه یا بازی"
+                       PrimaryButtonText="افزودن"
+                       CloseButtonText="لغو"
+                       DefaultButton="Primary"
+                       IsPrimaryButtonEnabled="False"
+                                                                              >
+            <StackPanel MinWidth="440" Spacing="14">
+                <TextBlock x:ConnectionId='6' x:Name="GlobalAddPlatformText" FontWeight="SemiBold" />
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBox x:ConnectionId='12' x:Name="GlobalAppPathTextBox" IsReadOnly="True" PlaceholderText="فایل را انتخاب کنید" />
+                    <Button x:ConnectionId='13' Grid.Column="1" Content="انتخاب فایل"                                 />
+                </Grid>
+                <ComboBox x:ConnectionId='7' x:Name="GlobalCategoryComboBox" Header="دسته‌بندی" SelectedIndex="0">
+                    <ComboBoxItem Content="برنامه‌ها" Tag="برنامه‌ها"/><ComboBoxItem Content="بازی‌ها" Tag="بازی‌ها"/><ComboBoxItem Content="سرگرمی" Tag="سرگرمی"/><ComboBoxItem Content="ابزارها" Tag="ابزارها"/>
+                </ComboBox>
+                <ToggleSwitch x:ConnectionId='8' x:Name="GlobalManualIconToggle"
+                              Header="انتخاب دستی آیکون"
+                              OffContent="خودکار"
+                              OnContent="دستی"
+                                                                       />
+                <Grid x:ConnectionId='9' x:Name="GlobalManualIconPanel" Visibility="Collapsed" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBox x:ConnectionId='10' x:Name="GlobalIconPathTextBox" IsReadOnly="True" PlaceholderText="PNG، JPG یا JPEG" />
+                    <Button x:ConnectionId='11' Grid.Column="1" Content="انتخاب تصویر"                                  />
+                </Grid>
+            </StackPanel>
+        </ContentDialog>
+    </Grid>
+</Window>
+
