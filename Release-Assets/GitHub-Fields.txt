@@ -1,0 +1,10 @@
+﻿Repository: LauncherVerse
+Release title: LauncherVerse v1.1.1 — Your Digital Universe
+Tag: v1.1.1
+Target branch: main
+Local commit: 2a3b0998d90eb9fa54967053ea34864e1458eb96
+Release type: Pre-release (recommended)
+Short description: A modern Windows launcher for games, apps and utilities, featuring Android Space, quick system controls and a customizable WinUI 3 interface.
+Suggested topics: windows, launcher, game-launcher, winui3, dotnet8, csharp, fluent-design, android, persian, desktop-app
+License: Not verified; do not claim a license until confirmed.
+Remote release history: Not verified.

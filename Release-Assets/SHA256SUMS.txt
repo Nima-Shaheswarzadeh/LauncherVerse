@@ -1,0 +1,3 @@
+bc589819e2b3f91856d5d45b3d42dd78086fdc13d85b6aabf97f154858ed7eb5 LauncherVerse-Setup-1.1.1-x64.msi
+0b7a37daa9dbb014e4d94214855153a8586fc69bbf487e10bd22516fc22fa9fc LauncherVerse_1.1.1.0_x64.cer
+3ee9b67b19c4e6c61490b2c2a2df704a248bab7bf9c6686753d8690a4898ec4a LauncherVerse_1.1.1.0_x64.msix

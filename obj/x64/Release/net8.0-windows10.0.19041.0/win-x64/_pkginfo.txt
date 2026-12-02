@@ -1,1 +1,0 @@
-C:\Users\Nima.Sh\Documents\Visual Studio Prpjects\LauncherVerse\artifacts\msix\LauncherVerse_1.1.1.0_x64_Test\LauncherVerse_1.1.1.0_x64.msix
